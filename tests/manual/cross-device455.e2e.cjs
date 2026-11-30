@@ -42,7 +42,7 @@ const {installSecureAuthMock}=require('./secure-auth-mock');
  await worker.page.reload({waitUntil:'domcontentloaded'});await worker.page.waitForFunction(()=>window.lpORD?.().some(o=>o.id==='GR_QA'));assert.equal(await worker.page.evaluate(()=>window.lpORD().find(o=>o.id==='GR_QA').status),'revision');
  // New release waits for the open edited form; never interrupts typing.
  await worker.page.evaluate(()=>{window._ordViewMode='team';window.openOM('work');localStorage.setItem('rb_order_write_queue_v1',JSON.stringify([{token:'qa-protected-conflict',path:'/orders/work',method:'PATCH',data:{status:'done'},conflict:true}]));});releaseBuild='fix'+(Number(currentBuild.slice(3))+1);await worker.page.evaluate(()=>window.rbReleaseUpdate.check());await worker.page.locator('#rb-release-update').waitFor();assert(!worker.page.url().includes('__rb_release'));
- await worker.page.evaluate(()=>window.closeOM(true));await worker.page.waitForURL('**__rb_release='+releaseBuild,{timeout:15000});
+ await worker.page.evaluate(()=>document.querySelector('#rb-order-modal .rb-om-header-close').click());await worker.page.waitForURL('**__rb_release='+releaseBuild,{timeout:15000});
  await worker.page.waitForFunction(()=>window.rbOrderSync?.queue().some(op=>op.token==='qa-protected-conflict'));
  assert.equal(db.work.status,'revision','updating the client must not force a conflict over the server');
  assert.deepEqual(errors,[]);console.log('PASS independent employee/audit sessions: offline retry, automatic cross-device refresh, 106 unrelated jobs, concurrent edits, server clears, reload and update deferral');
