@@ -99,7 +99,18 @@ assert.ok(source.includes("detail.setAttribute('data-editing','1')"), 'typing in
 assert.ok(source.includes("root.querySelector('#lfb-editor-overlay')"), 'the List Facebook workspace must rebuild if its add/edit dialog is missing');
 assert.ok(source.includes("accountField('พนักงาน','emp','select')"), 'the employee editor must use a dropdown');
 assert.ok(source.includes("accountField('สินค้า','prod','select')"), 'the product editor must use a dropdown');
-assert.deepEqual(api.accountDropdownValues('emp', 'LEGACY', [{ emp: 'MOS' }, { emp: 'mos' }]).slice(0, 2), ['LEGACY', 'BALL'], 'employee choices must retain a saved legacy value and deduplicate team names');
+assert.deepEqual(api.accountDropdownValues('emp', 'LEGACY', [{ emp: 'MOS' }, { emp: 'mos' }]).filter(value => value === 'LEGACY' || value === 'BALL'), ['LEGACY', 'BALL'], 'employee choices must retain a saved legacy value and deduplicate team names');
+assert.equal(api.accountDropdownValues('emp', '', []).filter(value => value === 'บัญชีใหม่').length, 1, 'new accounts must be assignable before any exist');
+assert.equal(api.accountDropdownValues('emp', '', [{ emp: 'บัญชีใหม่' }]).filter(value => value === 'บัญชีใหม่').length, 1, 'saved new accounts must not duplicate the choice');
 assert.deepEqual(api.accountDropdownValues('prod', 'WOLF+', [{ prod: 'JUDO' }, { prod: 'judo' }, { prod: '' }]), ['WOLF+', 'JUDO'], 'product choices must retain the saved value and deduplicate products');
 
 console.log('list-facebook-followup: all tests passed');
+
+const verificationRows=[{_key:'missing'},{_key:'empty',idVerification:''},{_key:'unverified',idVerification:'unverified'},{_key:'rejected',idVerification:'rejected'},{_key:'verified',idVerification:'verified'}].map(r=>({...r,name:'Fixture',emp:'MOS',st:'ใช้งาน'}));
+global._lfbFilter={followView:'all',idVerification:'UNSPECIFIED'};assert.deepEqual(api.filteredRows(verificationRows).map(r=>r._key).sort(),['empty','missing']);
+global._lfbFilter.q='fixture';assert.equal(api.filteredRows(verificationRows).length,2,'search must retain ID verification filter');
+for(const value of ['verified','unverified','rejected']){global._lfbFilter.idVerification=value;assert.deepEqual(api.filteredRows(verificationRows).map(r=>r._key),[value]);}
+global._lfbFilter.idVerification='UNSPECIFIED';assert.equal(api.filteredRows(verificationRows).length,2);global._lfbFilter.idVerification='ALL';assert.equal(api.filteredRows(verificationRows).length,5);
+global._lfbFilter={followView:'all',idVerification:'unverified',fE:'TER'};assert.equal(api.filteredRows(verificationRows).length,0,'employee and verification filters combine');
+
+assert.ok(!source.includes('<option value="NOT_VERIFIED">'),'removed combined option must not be displayed');

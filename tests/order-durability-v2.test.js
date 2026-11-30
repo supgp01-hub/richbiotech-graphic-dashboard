@@ -14,8 +14,8 @@ assert.match(source, /if\(_omUploadPending\).*กรุณารอจนรู�
   'save must be blocked while selected images are still processing');
 assert.match(source, /persistOMAndFinish\(orders/,
   'modal actions must wait for a durable save receipt');
-assert.ok(source.includes('if(state.online&&submittedDraft===omPendingSignature())closeOM2(true)'),
-  'only an online confirmation with unchanged input may close the form');
+assert.ok(!source.slice(source.indexOf('  function persistOMAndFinish('),source.indexOf('  var OM_DRAFT_FIELDS=')).includes('closeOM2('),
+  'saving must keep the form open for explicit close');
 assert.match(source, /function fbWaitOrderOp\(op,timeout\)[\s\S]*Date\.now\(\)-started>=limit/,
   'the save receipt must wait for online confirmation instead of resolving immediately');
 assert.match(source, /state\.durable\|\|state\.confirmed/,

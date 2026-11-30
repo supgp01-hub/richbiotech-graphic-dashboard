@@ -28,13 +28,13 @@ test('confirmed order survives stale snapshots while newer remote and tombstones
  assert.equal(c.fbMergeRemoteSnapshot({...other,test:{id:'GR_TEST',name:'Colleague',updatedAt:30}}).find(r=>r._fbKey==='test').name,'Colleague');
  assert.equal(c.fbMergeRemoteSnapshot({...other,test:{id:'GR_TEST',_deleted:true,updatedAt:30}}).some(r=>r._fbKey==='test'),false);
 });
-test('order form remains open for queued save and changed input, closes only unchanged online save',async()=>{
+test('order form remains open after queued, changed-input and confirmed online saves',async()=>{
  let signature='a',closed=0,finish;
  const c={_omActionBusy:false,_omUploadPending:0,_omAssetsReady:true,omPendingSignature:()=>signature,setOMActionBusy:b=>c._omActionBusy=b,setOMSubmitFeedback:()=>{},spORD:()=>new Promise(r=>finish=r),window:{},closeOM2:()=>closed++,Promise,console};
  vm.createContext(c);vm.runInContext(block('  function persistOMAndFinish(orders,options){','  var OM_DRAFT_FIELDS='),c);
  let p=c.persistOMAndFinish([]);finish({ok:true,online:false});await p;assert.equal(closed,0);
  p=c.persistOMAndFinish([]);signature='b';finish({ok:true,online:true});await p;assert.equal(closed,0);
- p=c.persistOMAndFinish([]);finish({ok:true,online:true});await p;assert.equal(closed,1);
+ p=c.persistOMAndFinish([]);finish({ok:true,online:true});await p;assert.equal(closed,0);
 });
 test('in-flight queue token is immutable when a second edit is coalesced in memory',async()=>{
  let finish;const c={refreshOrderViews(){},_fbRecentOrderWrites:{},_fbOrderMemoryQueue:[],localStorage:{getItem:()=>null},window:{rbDurableOrderQueue:{persist(q,k,cb){cb(q);return{durable:true};}}},FB_ORDER_QUEUE:'test',_fbOrderFlushActive:false,_fbOrderRetryTimer:null,_fbSse:null,FB_REQ_TIMEOUT:100,FB_DB:'test',navigator:{onLine:true},fbIsLeader:()=>true,fbSetSyncState:()=>{},fbFetch:()=>new Promise(r=>finish=r),Promise,Date,Math,JSON,setTimeout,clearTimeout};

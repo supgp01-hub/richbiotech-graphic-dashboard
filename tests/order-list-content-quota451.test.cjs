@@ -26,7 +26,7 @@ function setup(){
  {const t=setup();try{t.mount();await tick();t.enter(0,'dispatch content');t.denyStorage();let closed=0,feedback='';const w=t.w;
   Object.assign(w,{_omActionBusy:false,_omUploadPending:0,_omAssetsReady:true,omPendingSignature:()=>t.host.querySelector('textarea').value,setOMActionBusy:b=>w._omActionBusy=b,setOMSubmitFeedback:s=>feedback=s,spORD:async()=>({ok:true,online:true}),closeOM2:()=>closed++});
   const html=fs.readFileSync('index.html','utf8'),start=html.indexOf('  function persistOMAndFinish(orders,options){');w.eval(html.slice(start,html.indexOf('  var OM_DRAFT_FIELDS=',start)));
-  assert.equal(await w.persistOMAndFinish([{id:'QA'}]),true);assert.equal(closed,1);assert(!feedback.includes('ไม่สำเร็จ'));assert.equal(w._omActionBusy,false);assert.equal(t.writes.length,1);
+  assert.equal(await w.persistOMAndFinish([{id:'QA'}]),true);assert.equal(closed,0);assert(!feedback.includes('ไม่สำเร็จ'));assert.equal(w._omActionBusy,false);assert.equal(t.writes.length,1);
  }finally{t.close();}}
  // Reproduce the reported failure: both writes are confirmed, but local cleanup runs at quota.
  {const t=setup();try{const e=t.mount();await tick();t.enter(0,'one');t.enter(1,'two');t.denyStorage();await e.capture()();assert.equal(t.writes.length,2);assert.equal(t.w.localStorage.length,0,'empty draft key must be removed');assert([...t.host.querySelectorAll('[role=status]')].every(x=>x.textContent==='✓ ซิงก์แล้ว'));await e.capture()();assert.equal(t.writes.length,2);}finally{t.close();}}

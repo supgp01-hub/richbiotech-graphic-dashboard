@@ -16,7 +16,7 @@ test('unchanged sync preserves order controls; real changes and filters refresh 
  c._OF.status='';c.window._rbUser.role='graphic';c.renderOrders();assert.equal(wrap.children.length,1);
 });
 test('background scheduling uses one visible leader while explicit dispatch is unchanged',()=>{
- const src=fs.readFileSync('snippets/order-planner-v1.js','utf8');const start=src.indexOf('function runBackgroundWorker'),end=src.indexOf('\nfunction boot',start);let calls=0,leader=false;
+ const src=fs.readFileSync('snippets/order-planner-v1.js','utf8');const start=src.indexOf('function runBackgroundWorker'),end=src.indexOf('\nfunction ',start+1);let calls=0,leader=false;
  const c={window:{_rbUser:{},rbMultiTab:{isLeader:()=>leader}},document:{hidden:false},runWorker:()=>{calls++}};vm.createContext(c);vm.runInContext(src.slice(start,end),c);
  c.runBackgroundWorker();assert.equal(calls,0);leader=true;c.document.hidden=true;c.runBackgroundWorker();assert.equal(calls,0);c.document.hidden=false;c.runBackgroundWorker();assert.equal(calls,1);
 });
