@@ -9,3 +9,5 @@ Verification: focused isolated browser check reproduces cached JAM leave on 2026
 Production: not deployed. Git push has no authenticated credential. GitHub device authorization requires the owner; automatic approval review previously rejected granting the app's broad repository/workflow permissions. Source is prepared for review. No employee leave records changed.
 
 Final validation: 148/148 regression scripts passed; focused browser case passed; all 14 required browser suites passed. HTML 638635 bytes.
+
+Deployment follow-up: first Pages deployment succeeded. Production inspection found the persistence script query still used fix528; corrected it to fix544 so existing browsers fetch the changed file. Re-ran 148/148 regression scripts, functional smoke and focused leave browser cases successfully. Hosted regression passed; hosted browser job failed during Chromium dependency installation, before application tests. Local required browser suites passed.
