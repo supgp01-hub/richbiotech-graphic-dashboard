@@ -9,7 +9,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="rb-build" content="fix542">
+<meta name="rb-build" content="fix544">
 <title>RICHBIOTECH — Graphic & Ads Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -165,7 +165,7 @@ background:var(--surface-page);
 color:var(--text-heading);
 font-size: 14px;
   }
-  /* ─── HEADER ─── */
+
   header {
 background: linear-gradient(135deg, var(--pine) 0%, var(--moss) 60%, var(--basil) 100%);
 padding: 28px 40px 24px;
@@ -183,7 +183,7 @@ background: var(--basil); border-radius: 8px; padding: 8px 18px;
 font-size: 13px; color: var(--foam); border: 1px solid var(--seaweed);
   }
   .header-badge span { font-weight: 700; color: var(--white); }
-  /* ... SIDEBAR ... */
+
   #app-layout { display: flex; min-height: 100vh; }
   #sidebar {
 width: 220px; min-width: 220px; background: var(--pine);
@@ -236,11 +236,11 @@ font-size: 10px; font-weight: 700; flex-shrink: 0;
   .sb-username { font-size: 12px; font-weight: 600; color: var(--foam); }
   .sb-role { font-size: 10px; color: rgba(255,255,255,0.5); margin-top: 1px; }
   #page-wrap { flex: 1; overflow-x: hidden; min-width: 0; display: flex; flex-direction: column; }
-  /* ─── CONTENT ─── */
+
   main { padding: 64px 36px 28px 36px; flex: 1; max-width: none; width: 100%; box-sizing: border-box; }
   .tab-panel { display: none; }
   .tab-panel.active { display: block; }
-  /* ─── SECTION TITLE ─── */
+
   .section-title {
 font-size: 18px; font-weight: 700; color:var(--text-heading);
 margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
@@ -249,7 +249,7 @@ margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
 content: ''; display: inline-block;
 width: 5px; height: 22px; background: var(--basil); border-radius: 3px;
   }
-  /* ─── STAT CARDS ─── */
+
   .stats-grid {
 display: grid;
 grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
@@ -270,7 +270,7 @@ transition: box-shadow .2s;
   .stat-card.accent .value { color: var(--white); }
   .stat-card.accent .sub   { color: var(--seaweed); }
   .stats-grid-3col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 36px; }
-  /* ─── MY WORK (per-employee order/workday panel, Fix #109) ─── */
+
   .mywork-card{background:var(--surface-card);border:1.5px solid var(--foam);border-radius:14px;padding:18px 20px;margin-bottom:18px;box-shadow:0 2px 8px rgba(27,67,50,.07);}
   .mywork-head{font-size:16px;font-weight:700;color:var(--text-heading);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
   .mywork-pos{font-size:11px;font-weight:500;color:var(--text-muted2);background:var(--surface-tint);padding:2px 8px;border-radius:20px;}
@@ -294,7 +294,7 @@ transition: box-shadow .2s;
   .mywork-table td{padding:7px 8px;border-bottom:1px solid var(--foam);}
   .mywork-pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:600;}
   .mywork-empty{color:var(--text-sub);font-size:12.5px;padding:6px 0;}
-  /* ─── CLICKABLE CARDS ─── */
+
   .clickable {
 cursor: pointer;
 position: relative;
@@ -310,7 +310,7 @@ opacity: 0; transition: opacity .2s;
   .clickable:hover .click-hint { opacity: 1; }
   .stat-card.clickable .click-hint { color: var(--emerald); }
   .stat-card.accent.clickable .click-hint { color: var(--mint); }
-  /* ─── RIPPLE ─── */
+
   @keyframes ripple {
 0%   { transform: scale(0); opacity: .5; }
 100% { transform: scale(4); opacity: 0; }
@@ -321,7 +321,7 @@ width: 60px; height: 60px; margin: -30px;
 background: var(--seaweed); pointer-events: none;
 animation: ripple .5s linear;
   }
-  /* ─── BRAND CARDS ─── */
+
   .brands-grid {
 display: grid;
 grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -359,7 +359,7 @@ display: flex; align-items: center; gap: 4px;
 font-size: 10px; font-weight: 700; background: rgba(0,0,0,.1);
 border-radius: 10px; padding: 1px 5px;
   }
-  /* ─── TEAM CARDS ─── */
+
   .team-grid {
 display: grid;
 grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -386,7 +386,7 @@ display: inline-block; font-size: 11px; font-weight: 600;
 padding: 3px 10px; border-radius: 20px;
 background:var(--surface-tint); color:var(--text-heading); margin: 2px;
   }
-  /* ─── SCHEDULE TABLE ─── */
+
   .schedule-section { margin-bottom: 36px; }
   .month-label {
 background: var(--pine); color: var(--white);
@@ -422,7 +422,7 @@ background:var(--surface-page); padding-left: 14px;
 font-weight: 600; color: var(--basil);
   }
   .schedule-table tr:nth-child(even) { background: #F9FFFB; }
-  /* member color dots */
+
   .m-nun   { color:var(--text-heading); font-weight: 700; }
   .m-dom   { color:var(--text-sub); font-weight: 700; }
   .m-mos   { color:var(--text-sub); font-weight: 700; }
@@ -433,7 +433,7 @@ font-weight: 600; color: var(--basil);
   .m-view  { color: #1565C0; font-weight: 700; }
   .m-mind  { color: #AD1457; font-weight: 700; }
   .m-nuey  { color: #E65100; font-weight: 700; }
-  /* ─── CHANNELS CHART ─── */
+
   .chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   @media (max-width: 700px) { .chart-grid { grid-template-columns: 1fr; } }
   .chart-card {
@@ -454,7 +454,7 @@ padding: 8px 12px; border-radius: 8px; background:var(--surface-page);
   .platform-icon { font-size: 18px; width: 28px; text-align: center; }
   .platform-name { font-size: 13px; font-weight: 600; color:var(--text-heading); flex: 1; }
   .platform-count { font-size: 13px; font-weight: 700; color: var(--basil); }
-  /* ─── LINKS ─── */
+
   .links-grid {
 display: grid;
 grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -472,7 +472,7 @@ transition: transform .2s, box-shadow .2s;
   .link-icon { font-size: 22px; }
   .link-info h4 { font-size: 13px; font-weight: 700; color:var(--text-heading); }
   .link-info p  { font-size: 11px; color:var(--text-muted2); margin-top: 2px; }
-  /* ─── FOOTER ─── */
+
   footer {
 text-align: center; padding: 20px;
 font-size: 12px; color:var(--text-muted2);
@@ -845,7 +845,7 @@ border-top: 1px solid var(--foam); margin-top: 20px;
 }
 .oc-arch-name { font-weight:800; line-height:1.2; }
 .oc-arch-role { text-transform:uppercase; letter-spacing:1.1px; opacity:.75; }
-/* ── Level 1 — Supervisor ── */
+
 .lv-sup .oc-arch-photo {
   width:96px; height:96px;
   border-color:rgba(255,255,255,.5);
@@ -859,7 +859,7 @@ border-top: 1px solid var(--foam); margin-top: 20px;
 }
 .lv-sup .oc-arch-name { color:#fff; font-size:16px; }
 .lv-sup .oc-arch-role { color:var(--mint); font-size:9.5px; margin-top:4px; }
-/* ── Level 2 — Specialist ── */
+
 .lv-spec .oc-arch-photo {
   width:80px; height:80px;
   border-color:rgba(255,255,255,.45);
@@ -873,7 +873,7 @@ border-top: 1px solid var(--foam); margin-top: 20px;
 }
 .lv-spec .oc-arch-name { color:#fff; font-size:14px; }
 .lv-spec .oc-arch-role { color:var(--mint); font-size:9px; margin-top:3px; }
-/* ── Level 3 — GA ── */
+
 .lv-ga .oc-arch-photo {
   width:64px; height:64px;
   border-color:#fff;
@@ -888,7 +888,7 @@ radient(160deg,#d6ebd0,#c4dfc0);
 }
 .lv-ga .oc-arch-name { color:var(--text-heading); font-size:12px; }
 .lv-ga .oc-arch-role { color:var(--basil); font-size:8.5px; margin-top:3px; }
-/* ── Level 3 — AO ── */
+
 .lv-ao .oc-arch-photo {
   width:64px; height:64px;
   border-color:#fff;
@@ -902,7 +902,7 @@ radient(160deg,#d6ebd0,#c4dfc0);
 }
 .lv-ao .oc-arch-name { color:var(--text-heading); font-size:12px; }
 .lv-ao .oc-arch-role { color:var(--moss); font-size:8.5px; margin-top:3px; }
-/* group separator in L3 */
+
 .oc-l3-sep { width:1px; align-self:stretch; background:var(--mint); margin:44px 4px 0; border-radius:1px; }
 </style>
 <!-- ═══ PHOTO MODAL ═══ -->
@@ -1045,7 +1045,7 @@ radient(160deg,#d6ebd0,#c4dfc0);
   font-size:12px; font-weight:700; color:var(--basil); margin-bottom:5px;
 }
 .edit-ctrl-row span { font-weight:800; color:var(--text-heading); }
-/* styled range */
+
 input[type=range] {
   -webkit-appearance:none; width:100%; height:6px;
   border-radius:6px; outline:none; cursor:pointer;
@@ -1107,11 +1107,11 @@ function edOpen(file, onSave) {
     const img = new Image();
     img.onload = () => {
       ED.img = img;
-      /* cover fit */
+
       ED.fitScale = Math.max((ED_R*2)/img.width, (ED_R*2)/img.height);
       ED.zoom = 1; ED.rotation = 0; ED.ox = 0; ED.oy = 0;
       ED.onSave = onSave;
-      /* reset controls */
+
       const rs = document.getElementById('rot-slider');
       const ss = document.getElementById('scale-slider');
       if (rs) { rs.value = 0; document.getElementById('rot-val').textContent = '0°'; }
@@ -1131,12 +1131,12 @@ function edRender() {
   const ctx = canvas.getContext('2d');
   const sz = ED_SIZE, cx = sz/2, cy = sz/2;
   ctx.clearRect(0, 0, sz, sz);
-  /* checkerboard */
+
   for (let x=0;x<sz;x+=12) for(let y=0;y<sz;y+=12) {
     ctx.fillStyle = (Math.floor(x/12)+Math.floor(y/12))%2===0 ? '#e8f5e9' : '#d1eedd';
     ctx.fillRect(x,y,12,12);
   }
-  /* circular clip + image */
+
   ctx.save();
   ctx.beginPath(); ctx.arc(cx, cy, ED_R, 0, Math.PI*2); ctx.clip();
   const s = ED.fitScale * ED.zoom;
@@ -1145,10 +1145,10 @@ function edRender() {
   ctx.scale(s, s);
   ctx.drawImage(ED.img, -ED.img.width/2, -ED.img.height/2);
   ctx.restore();
-  /* border */
+
   ctx.beginPath(); ctx.arc(cx, cy, ED_R, 0, Math.PI*2);
   ctx.strokeStyle = '#40916C'; ctx.lineWidth = 3; ctx.stroke();
-  /* crosshair guide */
+
   ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.lineWidth = 1;
   ctx.beginPath(); ctx.moveTo(cx-ED_R,cy); ctx.lineTo(cx+ED_R,cy); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(cx,cy-ED_R); ctx.lineTo(cx,cy+ED_R); ctx.stroke();
@@ -1180,7 +1180,7 @@ function edReset() {
   edUpdateSliderBg(rs,-180,180); edUpdateSliderBg(ss,30,300);
   edRender();
 }
-/* drag */
+
 function edGetXY(e) {
   const r = document.getElementById('edit-canvas').getBoundingClientRect();
   if (e.touches) return {x:e.touches[0].clientX-r.left, y:e.touches[0].clientY-r.top};
@@ -1190,7 +1190,7 @@ function edDragStart(e) { e.preventDefault(); ED.drag=true; const p=edGetXY(e); 
 function edDragMove(e)  { if(!ED.drag) return; e.preventDefault();
   const p=edGetXY(e); ED.ox+=p.x-ED.lx; ED.oy+=p.y-ED.ly; ED.lx=p.x; ED.ly=p.y; edRender(); }
 function edDragEnd()    { ED.drag=false; }
-/* save → export 300x300 */
+
 function edSave() {
   if(!ED || !ED.img)return;
   const out = document.createElement('canvas');
@@ -1248,7 +1248,7 @@ function savePhotoToData(slot, url) {
 function lvRestorePhotos() {
   var photos = LV_DATA && LV_DATA.__photos ? LV_DATA.__photos : null;
   if (!photos) {
-    /* fallback: read directly from localStorage if lvInit hasn't loaded yet */
+
     try {
       var ls = localStorage.getItem(LV_LS || 'lv_dash_v5');
       if (ls) { var o=JSON.parse(ls); photos=o.d&&o.d.__photos?o.d.__photos:null; }
@@ -1265,9 +1265,7 @@ function lvRestorePhotos() {
     }
   }
 }
-/* ══════════════════════════════════════════
-   PERSON MODAL
-══════════════════════════════════════════ */
+
 function openModal(wrapper, name, nick, badge) {
   _currentCard = wrapper;
   const slot = wrapper.querySelector('.oc-arch-photo');
@@ -1300,9 +1298,7 @@ function applyModalPhoto(input) {
   });
   input.value = '';
 }
-/* ══════════════════════════════════════════
-   BRIDGE LINE
-══════════════════════════════════════════ */
+
 function drawBridge() {
   const groups  = document.querySelectorAll('#tab-team .oc-group');
   if (groups.length < 2) return;
@@ -1320,7 +1316,7 @@ function drawBridge() {
 }
 window.addEventListener('load', drawBridge);
 window.addEventListener('resize', drawBridge);
-/* init slider backgrounds */
+
 window.addEventListener('load', () => {
   edUpdateSliderBg(document.getElementById('rot-slider'),  -180, 180);
   edUpdateSliderBg(document.getElementById('scale-slider'),  30, 300);
@@ -1331,7 +1327,7 @@ window.addEventListener('load', () => {
 <!-- TAB: SCHEDULE — LEAVE CALENDAR v3                      -->
 <!-- ═══════════════════════════════════════════════════════ -->
 <style>
-/* ─── Calendar Layout ─── */
+
 .lv-wrap{max-width:100%;padding-bottom:20px}
 .lv-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:14px}
 .lv-nav-btn{width:34px;height:34px;border-radius:50%;border:none;background:var(--pine);color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
@@ -1364,7 +1360,7 @@ window.addEventListener('load', () => {
 .lv-chip.lv-vac{background:#BFDBFE;color:#1E40AF}
 .lv-chip.lv-sick{background:#FCA5A5;color:#991B1B}
 .lv-chip.lv-per{background:#FDE68A;color:#92400E}
-/* ─── Summary ─── */
+
 .lv-sum-wrap{margin-top:18px}
 .lv-sum-title{font-size:13px;font-weight:800;color:var(--text-heading);margin-bottom:10px}
 .lv-sum-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
@@ -1377,7 +1373,7 @@ window.addEventListener('load', () => {
 .lv-sval{font-weight:700}
 .lv-over{color:#DC2626}
 .lv-ok{color:#059669}
-/* cycle markers */
+
 .lv-day-other{opacity:.35;cursor:pointer}
 .lv-day-other .lv-day-num{color:#6B7C72}
 .lv-day-cycle-end{background:#FFFBEB;border-color:#F59E0B;border-width:2px}
@@ -1385,17 +1381,17 @@ window.addEventListener('load', () => {
 .lv-cycle-badge{position:absolute;top:8px;right:8px;font-size:10px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap;color:#fff;z-index:2}
 .lv-cb-end{background:#F59E0B}
 .lv-cb-start{background:var(--seaweed)}
-/* chip with note */
+
 .lv-chip{font-size:10px;font-weight:700;padding:2px 5px;border-radius:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;line-height:1.4;cursor:pointer}
 .lv-chip-note{font-weight:400;font-size:9px;opacity:.8}
-/* ─── Modal ─── */
+
 #lv-modal{display:none;position:fixed;inset:0;z-index:9999;background:rgba(5,20,12,.7);backdrop-filter:blur(8px);align-items:flex-start;justify-content:center;padding-top:60px;overflow-y:auto}
 #lv-modal.open{display:flex}
 .lv-mbox{background:var(--surface-card);border-radius:20px;padding:22px 20px;width:380px;max-width:96vw;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:modalIn .22s ease;margin-bottom:40px}
 .lv-mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
 .lv-mtitle{font-size:15px;font-weight:800;color:var(--text-heading)}
 .lv-mclose{width:28px;height:28px;border-radius:50%;border:none;background:var(--surface-tint);color:var(--text-heading);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:700}
-/* entry list */
+
 .lv-elist{margin-bottom:12px;display:flex;flex-direction:column;gap:6px;max-height:180px;overflow-y:auto}
 .lv-no-entry{font-size:12px;color:#9CA3AF;text-align:center;padding:10px}
 .lv-erow{border:1.5px solid var(--foam);border-radius:10px;padding:8px 10px;display:grid;gap:5px}
@@ -1410,7 +1406,7 @@ window.addEventListener('load', () => {
 .lv-esave{width:100%;padding:6px;border:none;background:var(--pine);color:#fff;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer;margin-top:3px}
 .lv-esave:hover{background:var(--moss)}
 .lv-etime{font-size:9px;color:#9CA3AF;margin-top:3px;text-align:right}
-/* add form */
+
 .lv-add-divider{border:none;border-top:1.5px solid var(--foam);margin:10px 0}
 .lv-add-title{font-size:12px;font-weight:800;color:var(--text-heading);margin-bottom:8px}
 .lv-form-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
@@ -1675,9 +1671,7 @@ window._swSave=function(){
   </div>
 </div>
 <script>
-/* ════════════════════════════════════════
-   LEAVE CALENDAR v4
-════════════════════════════════════════ */
+
 var LV_EMPS=[{id:'wiw',name:'วิว',pos:'Supervisor',group:'sup',max:6},{id:'mos',name:'มอส',pos:'Specialist',group:'spec',max:6},{id:'ter',name:'เตอร์',pos:'Graphic & Ads',group:'ga',max:6},{id:'nun',name:'นุ่น',pos:'Graphic & Ads',group:'ga',max:6},{id:'jam',name:'แจ๋ม',pos:'Graphic & Ads',group:'ga',max:6},{id:'dom',name:'ดอม',pos:'Graphic & Ads',group:'ga',max:6},{id:'bol',name:'บอล',pos:'Graphic & Ads',group:'ga',max:6},{id:'nui',name:'นุ้ย',pos:'Ads Optimizer',group:'ao',max:4},{id:'mnd',name:'มายด์',pos:'Ads Optimizer',group:'ao',max:4},{id:'top',name:'Top',pos:'Ads Optimizer',group:'ao',max:4}];
 var LV_ANNUAL=6;
 var LV_TH_M=['','มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
@@ -4738,7 +4732,7 @@ if(_revisionSubmit){
     if(window.rbPersonalWork)window.rbPersonalWork.persist(order);
     return order;
   }
-  function saveOM2(confirmed){
+  function saveOM2(confirmed,leaveCheck){
     if(_omActionBusy)return;
     setOMSubmitFeedback('','');
     if(_omUploadPending){setOMSubmitFeedback('กำลังเตรียมรูป '+_omUploadPending+' ไฟล์ กรุณารอจนรูปพร้อมก่อนบันทึก','error');return;}
@@ -4750,9 +4744,15 @@ if(_revisionSubmit){
     var guardAssignee=(ge('om-mb')&&ge('om-mb').value)||'',guardDeadline=(ge('om-dl')&&ge('om-dl').value)||'';
     var guardOriginalAssignee=_OM2?_OM2.getAttribute('data-original-assignee')||'':'',guardOriginalDeadline=_OM2?_OM2.getAttribute('data-original-deadline')||'':'';
     var guardEnforce=_omIsNew||guardAssignee!==guardOriginalAssignee||guardDeadline!==guardOriginalDeadline;
-    var guardResult=window.rbValidateOrderLeaveAssignment?window.rbValidateOrderLeaveAssignment({assignee:guardAssignee,deadline:guardDeadline,enforce:guardEnforce}):{block:false};
-    if(window.rbRefreshOrderLeaveGuard)window.rbRefreshOrderLeaveGuard();
+    if(guardEnforce&&guardAssignee&&guardDeadline&&window.rbLeavePersistence&&window.rbLeavePersistence.verifyAssignment&&!leaveCheck){
+      if(window._omLeaveChecking)return;window._omLeaveChecking=true;
+      setOMSubmitFeedback('กำลังตรวจวันหยุดล่าสุด...','');
+      window.rbLeavePersistence.verifyAssignment().then(function(data){window._omLeaveChecking=false;if(_OM2&&_OM2.style.display!=='none'&&ge('om-id').textContent===id&&ge('om-mb').value===guardAssignee&&ge('om-dl').value===guardDeadline)saveOM2(confirmed,{data:data});},function(){window._omLeaveChecking=false;setOMSubmitFeedback('ตรวจวันหยุดออนไลน์ไม่สำเร็จ กรุณากดสั่งงานอีกครั้ง','error');});return;
+    }
+    var guardResult=window.rbValidateOrderLeaveAssignment?window.rbValidateOrderLeaveAssignment({assignee:guardAssignee,deadline:guardDeadline,enforce:guardEnforce,data:leaveCheck&&leaveCheck.data}):{block:false};
+    if(window.rbRefreshOrderLeaveGuard)window.rbRefreshOrderLeaveGuard(leaveCheck&&leaveCheck.data);
     if(guardResult.block){setOMSubmitFeedback('ยังสั่งงานไม่ได้: Deadline ตรงกับวันหยุด กรุณาเปลี่ยนวันที่แล้วลองอีกครั้ง','error');var guardBox=ge('om-leave-guard');if(guardBox){guardBox.scrollIntoView({behavior:'smooth',block:'center'});}var guardDate=ge('om-dl');if(guardDate){guardDate.style.borderColor='#ef4444';guardDate.style.borderWidth='2px';guardDate.focus();}return;}
+
     /* ── Validation ── */
     var valid=true;
     function markField(elId,ok,message){
@@ -6032,7 +6032,7 @@ var q=false,pending=[];function schedule(ms){if(ms)ms.forEach(function(m){[].for
 <script src="snippets/facebook-pages-source-v1.js?v=fix438"></script>
 <script src="snippets/manual-refresh-v1.js?v=fix438"></script>
 <script src="snippets/facebook-status-catalog-v1.js?v=fix389"></script>
-<script src="snippets/order-leave-guard-v1.js?v=230"></script>
+<script src="snippets/order-leave-guard-v1.js?v=fix544"></script>
 <script src="snippets/unified-graphic-headers-v1.js?v=266"></script>
 <link rel="stylesheet" href="snippets/leave-workforce-v1.css?v=fix469">
 <link rel="stylesheet" href="snippets/leave-day-actions-v2.css?v=fix329">

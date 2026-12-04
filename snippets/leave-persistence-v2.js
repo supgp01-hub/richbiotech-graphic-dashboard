@@ -3,7 +3,7 @@
 if(root._rbLeavePersistenceV2Loaded)return;
 root._rbLeavePersistenceV2Loaded=true;
 
-var VERSION='3.2.0';
+var VERSION='3.3.0';
 var LOCAL_KEY='lv_dash_v5';
 var PENDING_KEY='rb_leave_pending_v2';
 var CLOUD_PATH='/lv_data';
@@ -94,6 +94,18 @@ function fetchRemote(){
   remoteLoading=true;
   root.fbGet(CLOUD_PATH,function(error,remote){remoteLoading=false;if(error||!remote){flush();return;}acceptRemote(remote);});
 }
+function verifyAssignment(){
+  return new Promise(function(resolve,reject){
+    if(typeof root.fbGet!=='function'){reject(new Error('leave-unavailable'));return;}
+    var done=false,timer=setTimeout(function(){if(!done){done=true;reject(new Error('leave-timeout'));}},8000);
+    try{root.fbGet(CLOUD_PATH,function(error,remote){
+      if(done)return;done=true;clearTimeout(timer);
+      if(error||!remote||typeof remote!=='object'||(!Object.prototype.hasOwnProperty.call(remote,'d')&&!remote.t)){reject(new Error('leave-unavailable'));return;}
+      var fresh=mergePending(normalize(remote),readPending());
+      acceptRemote(remote);resolve(clone(fresh.d));
+    });}catch(error){if(!done){done=true;clearTimeout(timer);reject(error);}}
+  });
+}
 function leavePageActive(){var panel=root.document&&root.document.getElementById&&root.document.getElementById('tab-schedule');var planner=root.document&&root.document.querySelector&&root.document.querySelector('#rb-order-planner.is-open [data-view="plan"].is-active');return !!(planner||panel&&panel.classList.contains('active'))&&!root.document.hidden;}
 function saveAll(){var keys=Object.keys(object(root.LV_DATA));if(!keys.length)keys=['__empty__'];return queueSnapshot(keys);}
 function saveDay(y,m,d,rows){
@@ -121,7 +133,7 @@ root.addEventListener&&root.addEventListener('online',flush);
 root.document&&root.document.addEventListener&&root.document.addEventListener('click',function(event){var button=event.target&&event.target.closest&&event.target.closest('#sidebar button,#rb-bottom-nav button');if(button&&String(button.textContent||'').indexOf('วันหยุด')>=0)setTimeout(fetchRemote,0);});
 root.document&&root.document.addEventListener&&root.document.addEventListener('visibilitychange',function(){if(leavePageActive())fetchRemote();});
 root.addEventListener&&root.addEventListener('storage',function(event){if(event.key===PENDING_KEY)flush();if(event.key===LOCAL_KEY&&!readPending()){var next=readLocal();if(next.t>lastRevision){lastRevision=next.t;applyEnvelope(next);}}});
-root.rbLeavePersistence={version:VERSION,waitForSync:waitForSync,refresh:fetchRemote,flush:flush,pending:function(){return!!readPending();}};
+root.rbLeavePersistence={verifyAssignment:verifyAssignment,version:VERSION,waitForSync:waitForSync,refresh:fetchRemote,flush:flush,pending:function(){return!!readPending();}};
 root._rbLeavePersistenceTest={normalize:normalize,normalizeData:normalizeData,mergePending:mergePending,acceptRemote:acceptRemote,readPending:readPending,flush:flush,waitForSync:waitForSync,version:VERSION};
 install();
 })(window);

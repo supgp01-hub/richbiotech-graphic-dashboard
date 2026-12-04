@@ -13,6 +13,7 @@ async function installSecureAuthMock(context,{role='sup',name='View',orders=[]}=
     const request=route.request(),url=new URL(request.url()),path=url.pathname.replace(/^\/+|\.json$/g,'');
     if(path==='login_directory')return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({qa:{name,loginEmail:'qa@richbiotech.team',active:true}})});
     if(path==='auth_users/'+uid)return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({uid,email:'qa@richbiotech.team',name,role,active:true})});
+    if(path==='lv_data'&&request.method()==='GET')return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({d:{},t:1,u:1})});
     if(path==='orders'&&request.method()==='GET'){
       const data={};orders.forEach((order,index)=>{data[order._fbKey||('qa_order_'+index)]={...order};delete data[order._fbKey||('qa_order_'+index)]._fbKey;});
       return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(data)});

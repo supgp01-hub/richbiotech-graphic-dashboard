@@ -32,6 +32,6 @@ vm.createContext(context);vm.runInContext(source,context);
   assert.ok(writes.some(item=>item.path.startsWith('/lv_data/d/2026-9-2/')),'the leave entry must still reach its isolated cloud path');
   assert.ok(writes.some(item=>item.path==='/lv_data/t'),'the cloud revision must be committed');
   assert.strictEqual(window.rbLeavePersistence.pending(),false,'the memory queue must clear after confirmed cloud writes');
-  assert.strictEqual(document.documentElement['data-leave-persistence'],'3.2.0');
+  assert.strictEqual(document.documentElement['data-leave-persistence'],'3.3.0');
   console.log('leave persistence quota regression: passed');
 })().catch(error=>{console.error(error);process.exitCode=1;});
