@@ -22,10 +22,12 @@ function markup(key,total,page,size){
 }
 function eligibleRows(body){return Array.prototype.filter.call(body.children,function(row){return row.tagName==='TR'&&!row.classList.contains('rbps-empty')&&!row.hasAttribute('data-rbps-ignore');});}
 function ensurePager(panel,key,anchor){var pager=panel.querySelector('.rbps-pager[data-rbps-key="'+key+'"]');if(!pager){pager=document.createElement('div');pager.className='rbps-pager';pager.setAttribute('data-rbps-key',key);(anchor||panel).insertAdjacentElement('afterend',pager);}return pager;}
+function range(key,total,scope){var state=states[key]||(states[key]={page:1}),size=getSize(key);if(state.scope!==undefined&&state.scope!==scope)state.page=1;state.scope=scope;state.page=Math.max(1,Math.min(state.page||1,Math.max(1,Math.ceil(total/size))));return{from:(state.page-1)*size,to:state.page*size,page:state.page,size:size};}
 function apply(key){
   var cfg=configs[key],panel=document.querySelector(cfg.panel);if(!panel)return;
   var body=panel.querySelector(cfg.body),size=getSize(key),state=states[key]||(states[key]={page:1});
   if(!body){var stale=panel.querySelector('.rbps-pager[data-rbps-key="'+key+'"]');if(stale)stale.remove();return;}
+  if(key==='order'&&window.rbOrderPageInfo){var info=window.rbOrderPageInfo;state.page=Math.max(1,Math.min(state.page||1,Math.max(1,Math.ceil(info.total/size))));if(info.page!==state.page||info.size!==size){if(typeof window.renderOrders==='function')window.renderOrders();info=window.rbOrderPageInfo;}var orderPager=ensurePager(panel,key,body.closest('table')||body.parentElement),orderKey=[info.total,state.page,size].join(':');if(orderPager._rbPageKey!==orderKey){orderPager._rbPageKey=orderKey;orderPager.innerHTML=markup(key,info.total,state.page,size);}return;}
   var rows=eligibleRows(body),pages=Math.max(1,Math.ceil(rows.length/size));state.page=Math.max(1,Math.min(state.page||1,pages));var from=(state.page-1)*size,to=from+size;
   rows.forEach(function(row,index){var hidden=index<from||index>=to;if(row.hidden!==hidden)row.hidden=hidden;});
   Array.prototype.forEach.call(body.children,function(row){if(!row.hasAttribute('data-rbps-detail'))return;var owner=row.previousElementSibling;row.hidden=!owner||owner.hidden;});
@@ -35,7 +37,7 @@ function schedule(key,reset){if(reset&&(states[key]||(states[key]={page:1})).pag
 function bind(key){
   var cfg=configs[key],panel=document.querySelector(cfg.panel);if(!panel||panel.getAttribute('data-rbps-bound')===key)return;
   panel.setAttribute('data-rbps-bound',key);states[key]=states[key]||{page:1};
-  panel.addEventListener('click',function(event){var btn=event.target.closest('[data-rbps-page]');if(btn&&panel.contains(btn)){states[key].page=Math.max(1,parseInt(btn.getAttribute('data-rbps-page'),10)||1);apply(key);var table=panel.querySelector(cfg.body);if(table)(table.closest('table')||table).scrollIntoView({block:'start',behavior:'smooth'});return;}if(event.target.closest('button,[role="button"]'))schedule(key,!event.target.closest('[data-rbps-preserve-page]'));});
+  panel.addEventListener('click',function(event){var btn=event.target.closest('[data-rbps-page]');if(btn&&panel.contains(btn)){states[key].page=Math.max(1,parseInt(btn.getAttribute('data-rbps-page'),10)||1);apply(key);var table=panel.querySelector(cfg.body);if(table)(table.closest('table')||table).scrollIntoView({block:'start',behavior:'smooth'});return;}if(event.target.closest('button,[role="button"]'))schedule(key,key!=='order'&&!event.target.closest('[data-rbps-preserve-page]'));});
   panel.addEventListener('change',function(event){if(event.target.matches('[data-rbps-size]')){setSize(key,event.target.value);states[key].page=1;apply(key);return;}if(!event.target.closest('.rbps-pager'))schedule(key,true);},true);
   panel.addEventListener('input',function(event){if(!event.target.closest('.rbps-pager'))schedule(key,true);},true);
   new MutationObserver(function(mutations){var changed=mutations.some(function(m){
@@ -47,7 +49,7 @@ function bind(key){
   apply(key);
 }
 function init(){Object.keys(configs).forEach(bind);}
-window.rbPageSizePagination={allowed:ALLOWED.slice(),get:getSize,set:setSize,markup:markup,apply:apply,refresh:init,reset:function(key){states[key]={page:1};apply(key);}};
+window.rbPageSizePagination={range:range,allowed:ALLOWED.slice(),get:getSize,set:setSize,markup:markup,apply:apply,refresh:init,reset:function(key){states[key]={page:1};apply(key);}};
 window.rbPageSizeGet=getSize;window.rbPageSizeSet=setSize;window.rbPageSizeMarkup=markup;
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(init,0);});else setTimeout(init,0);
 document.addEventListener('click',function(event){if(event.target.closest('.gsnav-btn'))setTimeout(init,60);});

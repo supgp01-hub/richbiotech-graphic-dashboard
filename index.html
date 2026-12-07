@@ -9,7 +9,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="rb-build" content="fix544">
+<meta name="rb-build" content="fix545">
 <title>RICHBIOTECH — Graphic & Ads Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3449,10 +3449,12 @@ function renderOrders(){
     if(mode==='deadline')return ordDl(a.deadline)-ordDl(b.deadline)||ordTs(b.updatedAt)-ordTs(a.updatedAt);
     return urgency(a)-urgency(b)||ordDl(a.deadline)-ordDl(b.deadline)||ordTs(b.updatedAt)-ordTs(a.updatedAt);
   });
+  var pageScope=JSON.stringify([_OF,window._ordViewMode,window._rbUser&&[window._rbUser.name,window._rbUser.role]]),pageRange=window.rbPageSizePagination&&window.rbPageSizePagination.range?window.rbPageSizePagination.range('order',f.length,pageScope):{from:0,to:50,page:1,size:50};
+  window.rbOrderPageInfo={total:f.length,page:pageRange.page,size:pageRange.size};var pageRows=f.slice(pageRange.from,pageRange.to);
   // Preserve live controls when synchronization has not changed displayed data.
   // Include permissions, filters and day boundaries; omit image payloads.
   var pendingPaths={};fbOrderQueueLoad().forEach(function(op){if(op)pendingPaths[op.path]=true;});
-  var renderKey=JSON.stringify([new Date().toDateString(),_OF,window._ordViewMode,window._rbUser&&[window._rbUser.name,window._rbUser.role],viewerContext.isGraphic,orders.length,f.map(function(o){return[o._fbKey,o.id,o.name,o.title,o.product,o.note,o.type,o.deadline,o.status,o.assignee,o.personalCampaigns,window.rbReviewRounds?window.rbReviewRounds.signature(o):null,!!pendingPaths['/orders/'+o._fbKey]]})]);
+  var renderKey=JSON.stringify([new Date().toDateString(),_OF,window._ordViewMode,window._rbUser&&[window._rbUser.name,window._rbUser.role],viewerContext.isGraphic,orders.length,f.length,pageRange.page,pageRange.size,pageRows.map(function(o){return[o._fbKey,o.id,o.name,o.title,o.product,o.note,o.type,o.deadline,o.status,o.assignee,o.personalCampaigns,window.rbReviewRounds?window.rbReviewRounds.signature(o):null,!!pendingPaths['/orders/'+o._fbKey]]})]);
   if(wrap._rbRenderKey===renderKey&&wrap.firstElementChild)return;
   wrap._rbRenderKey=renderKey;
   var sum=document.getElementById('ord-result-summary');
@@ -3467,7 +3469,7 @@ function renderOrders(){
   });
   thead.appendChild(htr);tbl.appendChild(thead);
   var tbody=document.createElement('tbody');
-  f.forEach(function(o,i){
+  pageRows.forEach(function(o,i){
     var tr=document.createElement('tr');var bg=i%2===0?'white':'#fafafa';tr.style.cssText='border-bottom:1px solid #f3f4f6;background:'+bg+';';
     tr.onmouseenter=function(){this.style.background='#f0fdf4';};tr.onmouseleave=function(){this.style.background=bg;};
     var st=ST.find(function(s){return s.k===o.status;})||ST[0];
@@ -6047,7 +6049,7 @@ var q=false,pending=[];function schedule(ms){if(ms)ms.forEach(function(m){[].for
 <script src="snippets/list-facebook-followup.js?v=fix535"></script>
 <script src="snippets/navigation-state-v1.js?v=531"></script>
 <link rel="stylesheet" href="snippets/page-size-pagination-v1.css?v=277b">
-<script src="snippets/page-size-pagination-v1.js?v=fix475"></script>
+<script src="snippets/page-size-pagination-v1.js?v=fix545"></script>
 <script>window._lfbEditorBoot=window._lfbEditorTest&&window._lfbFollowupTest?'ready':'module-error';document.documentElement.setAttribute('data-lfb-boot',window._lfbEditorBoot);</script>
 <link id="rb-dark-theme-deep-teal-v1" rel="stylesheet" href="snippets/dark-theme-overrides-v442.css?v=fix442">
 <link rel="stylesheet" href="snippets/facebook-pages-inline-editor-v2.css?v=fix506">
