@@ -26,7 +26,7 @@ assert.equal(w.checkLeaveBatch('ter','hol',dates(8,10),'approved historical exce
 assert.ok(w.checkLeaveBatch('ter','hol',dates(5),'exception',null).some(x=>x.includes('มีรายการ')),'notes cannot bypass duplicates');
 w.LV_DATA={};seed(['2026-4-1','2026-4-3','2026-4-5','2026-4-7','2026-4-15','2026-4-17']);
 assert.equal(w.checkLeaveBatch('ter','hol',dates(9),'',{dateKey:'2026-4-7',entry:w.LV_DATA['2026-4-7'][0]}).length,0,'moving existing leave must not double count');
-w.LV_DATA={};assert.ok(w.checkLeaveBatch('ter','hol',dates(10,11,12,13),'',null).some(x=>x.includes('ต่อกัน')),'consecutive checks see the whole batch');
+w.LV_DATA={};assert.equal(w.checkLeaveBatch('ter','hol',dates(10,11,12,13,14,15),'',null).length,0,'six consecutive days are permitted');w.lvFindEmp('ter').max=10;assert.ok(w.checkLeaveBatch('ter','hol',dates(10,11,12,13,14,15,16),'',null).some(x=>x.includes('ต่อกัน')),'consecutive checks see all seven proposed days independently of quota');w.lvFindEmp('ter').max=6;
 w.LV_DATA={};seed(['2026-1-1','2026-2-1','2026-3-1','2026-4-1','2026-5-1'],'vac');
 assert.ok(w.checkLeaveBatch('ter','vac',dates(10,12),'',null).some(x=>x.includes('พักร้อนครบ')));
 w.LV_DATA={};seed(['2026-4-10'],'hol','jam');seed(['2026-4-10'],'hol','dom');

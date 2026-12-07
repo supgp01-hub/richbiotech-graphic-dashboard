@@ -9,7 +9,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="rb-build" content="fix545">
+<meta name="rb-build" content="fix546">
 <title>RICHBIOTECH — Graphic & Ads Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1755,7 +1755,7 @@ function lvQuotaErr(empId,y,m,d,type,excUid){
     var used=lvCountHolCycle(empId,cyc.endY,cyc.endM,excUid);
     if(used>=emp.max)return 'วันหยุดรอบเต็ม ('+used+'/'+emp.max+' วัน/รอบ)';
     var holRun=lvConsecRun(empId,y,m,d,['hol'],excUid);
-    if(holRun>3)return 'วันหยุดรอบต่อกันได้ไม่เกิน 3 วัน (นับได้ '+holRun+' วัน)';
+    if(holRun>6)return 'วันหยุดรอบต่อกันได้ไม่เกิน 6 วัน (นับได้ '+holRun+' วัน)';
   }
   if(type==='hol'||type==='vac'){
     var comRun=lvConsecRun(empId,y,m,d,['hol','vac'],excUid);
