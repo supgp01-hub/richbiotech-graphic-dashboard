@@ -16,7 +16,7 @@ function diff(old,row){
 function snapshot(data){
  var next=Object.assign({},data||{});
  Object.keys(next).forEach(function(k){var old=confirmed[k],row=next[k];if(old&&row&&Number(old._syncRevision||0)>Number(row._syncRevision||0))next[k]=old;});
- confirmed=JSON.parse(JSON.stringify(next));lastRead=Date.now();return next;
+ confirmed=w.rbOrdersLive?w.rbOrdersLive.clone(next):JSON.parse(JSON.stringify(next));lastRead=Date.now();return next;
 }
 function canRetry(op,remote){
  if(!op||!op.conflict||op.method!=='PATCH'||!op.baseValues||!remote||remote._deleted||op.data._deleted)return false;
@@ -46,7 +46,7 @@ async function backupConflicts(queue,data){
   if(response.ok)backedUp[user.uid+'|'+op.token]=true;
  }}catch(e){}finally{backupBusy=false;}
 }
-w.rbOnlineConsistency={diff:diff,clientField:clientField,snapshot:snapshot,canRetry:canRetry,rebaseAcknowledged:rebaseAcknowledged,retireNoop:retireNoop,backupConflicts:backupConflicts,waitForArchives:function(){return archiveChain;},lastRead:function(){return lastRead;}};
+w.rbOnlineConsistency={diff:diff,clientField:clientField,snapshot:snapshot,canRetry:canRetry,rebaseAcknowledged:rebaseAcknowledged,retireNoop:retireNoop,backupConflicts:backupConflicts,waitForArchives:function(){return archiveChain;},lastRead:function(){return lastRead;},touch:function(){if(lastRead)lastRead=Date.now();}};
 // Inspect the same online device reports from any supervisor computer.
 async function devices(){
  if(!w._rbUser||w._rbUser.role!=='sup')return;
@@ -66,5 +66,5 @@ async function backups(){
 }
 document.addEventListener('click',function(e){if(e.target.closest('[data-sync-devices]'))devices();});
 // An open but silent stream or a stale leader must not suppress server reads.
-setInterval(function(){if(!document.hidden&&navigator.onLine!==false&&w._rbUser&&Date.now()-lastRead>30000&&w.fbRefreshOrders)w.fbRefreshOrders();},15000);
+setInterval(function(){if(!document.hidden&&navigator.onLine!==false&&w._rbUser&&Date.now()-lastRead>(typeof EventSource==='undefined'?30000:75000)&&w.fbRefreshOrders)w.fbRefreshOrders();},15000);
 })(window);

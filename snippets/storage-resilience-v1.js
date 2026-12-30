@@ -36,11 +36,13 @@ function compactOrders(rows){
 function trimTimeline(rows,limit){
   return (Array.isArray(rows)?rows:[]).slice(0,limit).map(function(item){
     if(!item||typeof item!=='object')return item;
-    var out={};['ts','sec','act','det','user','leaveType','leaveEmp','jn','jt','as'].forEach(function(key){if(item[key]!=null)out[key]=item[key];});
+    var out={};['_syncId','ts','sec','act','det','user','leaveType','leaveEmp','jn','jt','as'].forEach(function(key){if(item[key]!=null)out[key]=item[key];});
     if(typeof out.det==='string'&&out.det.length>500)out.det=out.det.slice(0,500)+'…';
     return out;
   });
 }
+/* The shared log must keep online what this browser has no room for. */
+function writeTrimmed(key,rows){root._rbTrimmingStorage=true;try{return writeString(key,JSON.stringify(rows));}finally{root._rbTrimmingStorage=false;}}
 function relieve(){
   /* Commission source is a disposable online cache and can be very large.
      Remove it first so essential drafts and leave queues always have room. */
@@ -50,7 +52,7 @@ function relieve(){
   if(Array.isArray(timeline)&&timeline.length){
     var limits=[150,80,40];
     for(var i=0;i<limits.length;i++){
-      if(writeString('rb_timeline_v1',JSON.stringify(trimTimeline(timeline,limits[i]))).ok)break;
+      if(writeTrimmed('rb_timeline_v1',trimTimeline(timeline,limits[i])).ok)break;
     }
   }
 }
@@ -79,7 +81,7 @@ function storeTimeline(rows,key){
   key=key||'rb_timeline_v1';
   var limits=[300,150,80,30,0],lastError=null;
   for(var i=0;i<limits.length;i++){
-    var result=writeString(key,JSON.stringify(trimTimeline(rows,limits[i])));
+    var kept=trimTimeline(rows,limits[i]),result=i?writeTrimmed(key,kept):writeString(key,JSON.stringify(kept));
     if(result.ok)return{ok:true,count:Math.min((rows||[]).length,limits[i]),compacted:limits[i]<300};
     lastError=result.error;
     if(!quotaError(lastError))break;

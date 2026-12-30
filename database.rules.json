@@ -113,7 +113,8 @@
         "id",
         "deadline",
         "assignee",
-        "status"
+        "status",
+        "updatedAt"
       ],
       "$key": {
         ".write": "(auth != null && root.child('auth_users').child(auth.uid).child('active').val() === true) && newData.exists()",

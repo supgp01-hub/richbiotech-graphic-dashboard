@@ -9,7 +9,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="rb-build" content="fix553">
+<meta name="rb-build" content="fix555">
 <title>RICHBIOTECH — Graphic & Ads Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -587,7 +587,7 @@ border-top: 1px solid var(--foam); margin-top: 20px;
     #ord-tw .ord-table td,#ord-tw .ord-table td[data-label="ชื่องาน"],#ord-tw .ord-table td[data-label="ACTION"]{grid-column:1!important;}
   }
 </style>
-<script src="snippets/multitab-stability-v1.js?v=205"></script>
+<script src="snippets/multitab-stability-v1.js?v=205a"></script>
 <link rel="stylesheet" href="snippets/list-facebook-editor.css?v=fix494">
 <link rel="stylesheet" href="snippets/list-facebook-followup.css?v=fix494">
 <script>window._lfbEditorBoot='waiting';document.documentElement.setAttribute('data-lfb-boot','waiting');window.addEventListener('error',function(event){if(String(event.filename||'').indexOf('list-facebook')===-1)return;document.documentElement.setAttribute('data-lfb-boot','runtime-error');document.documentElement.setAttribute('data-lfb-error',String(event.message||'unknown error'));});</script>
@@ -2742,17 +2742,17 @@ html[data-theme="dark"] #rb-order-modal .rb-revision-asset b{color:#effff7}html[
 #rb-order-modal[data-active-tab="links"] #om-audit-btns button{min-height:50px!important;flex:1!important;margin:0!important;font-size:13px!important}
 html[data-theme="dark"] #rb-order-modal .rb-om-tab.is-active{color:#8ad0ab!important}
 @media(max-width:680px){#rb-order-modal{padding:6px!important;align-items:flex-end!important}#rb-order-modal .rb-om-window{max-height:96vh!important;border-radius:15px 15px 0 0!important}#rb-order-modal .rb-om-header{padding:12px!important}#rb-order-modal .rb-om-subtitle,#rb-order-modal .rb-om-header-code{display:none!important}#rb-order-modal .rb-om-header-save{font-size:0!important;padding:0 10px!important}#rb-order-modal .rb-om-header-save:before{font-size:18px}#rb-order-modal .rb-om-tabs{padding:0 5px!important}#rb-order-modal .rb-om-tab{min-height:52px!important;font-size:11.5px!important;gap:5px!important}#rb-order-modal .rb-om-tab:after{right:8px;left:8px}#rb-order-modal .rb-om-panel{padding:14px 13px 16px!important}#rb-order-modal .rb-om-panel [style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr!important}#rb-order-modal .rb-om-audit-evidence{grid-template-columns:1fr!important}#rb-order-modal .rb-om-panel-heading small{display:none!important}#rb-order-modal .rb-om-footer{padding:10px 13px!important}#rb-order-modal .rb-om-footer-hint{display:none!important}#rb-order-modal .rb-om-primary-action{max-width:none!important;flex:1}#rb-order-modal #om-audit-btns{max-width:none}}
-</style><link rel="stylesheet" href="snippets/order-modal-graphite-teal-v1.css?v=fix249"><link rel="stylesheet" href="snippets/order-detail-all-users-v1.css?v=fix292"><link rel="stylesheet" href="snippets/order-detail-unified-v1.css?v=fix288"><link rel="stylesheet" href="snippets/order-audit-version-workflow-v1.css?v=fix506"><link rel="stylesheet" href="snippets/order-revision-experience-v1.css?v=fix350"><link rel="stylesheet" href="snippets/order-review-rounds-v1.css?v=fix454"><script src="snippets/order-review-rounds-v1.js?v=fix453"></script><script src="snippets/order-evidence-policy-v1.js?v=fix342"></script><script src="snippets/order-reschedule-v1.js?v=fix553"></script><script src="snippets/order-audit-persistence-v1.js?v=fix452"></script><script src="snippets/order-audit-version-workflow-v1.js?v=fix541"></script><script src="snippets/storage-resilience-v1.js?v=fix325"></script><script src="snippets/order-durable-queue-v1.js?v=fix443"></script><script src="snippets/order-delete-tombstone-v1.js?v=fix345"></script><script>
+</style><link rel="stylesheet" href="snippets/order-modal-graphite-teal-v1.css?v=fix249"><link rel="stylesheet" href="snippets/order-detail-all-users-v1.css?v=fix292"><link rel="stylesheet" href="snippets/order-detail-unified-v1.css?v=fix288"><link rel="stylesheet" href="snippets/order-audit-version-workflow-v1.css?v=fix506"><link rel="stylesheet" href="snippets/order-revision-experience-v1.css?v=fix350"><link rel="stylesheet" href="snippets/order-review-rounds-v1.css?v=fix454"><script src="snippets/order-review-rounds-v1.js?v=fix453"></script><script src="snippets/order-evidence-policy-v1.js?v=fix342"></script><script src="snippets/order-reschedule-v1.js?v=fix553"></script><script src="snippets/order-audit-persistence-v1.js?v=fix452"></script><script src="snippets/order-audit-version-workflow-v1.js?v=fix541"></script><script src="snippets/storage-resilience-v1.js?v=fix555"></script><script src="snippets/order-durable-queue-v1.js?v=fix443"></script><script src="snippets/order-delete-tombstone-v1.js?v=fix345"></script><script src="snippets/orders-live-v1.js?v=fix555"></script><script>
 (function(){
 var LS_ORD='rb_orders_v1',LS_TL='rb_timeline_v1';
 // ===== FIREBASE REALTIME SYNC =====
 var FB_DB='https://richbiotech-c4e41-default-rtdb.firebaseio.com';
-var _fbSse=null,_fbFallbackTimer=null,_fbStreamRefreshTimer=null,_fbSyncUiTimer=null; // live updates + fallback
+var _fbFallbackTimer=null,_fbStreamRefreshTimer=null,_fbSyncUiTimer=null; // live updates + fallback
 var FB_ORDER_QUEUE='rb_order_write_queue_v1',_fbOrderFlushActive=false,_fbOrderRetryTimer=null,_fbOrderMemoryQueue=[];
 var FB_REQ_TIMEOUT=12000,_fbRefreshActive=false,_fbRefreshAgain=false,_fbRefreshCallbacks=[];
 var FB_ORDER_ASSET_FIELDS=['images','briefImages','errorImages','fixImages'];
 function fbIsLeader(){return !window.rbMultiTab||window.rbMultiTab.isLeader();}
-function fbStopNetwork(){clearTimeout(_fbStreamRefreshTimer);if(_fbFallbackTimer){clearInterval(_fbFallbackTimer);_fbFallbackTimer=null;}if(_fbSse){_fbSse.close();_fbSse=null;}}
+function fbStopNetwork(){clearTimeout(_fbStreamRefreshTimer);if(_fbFallbackTimer){clearInterval(_fbFallbackTimer);_fbFallbackTimer=null;}window.rbOrdersLive.stop();}
 function fbEnsureSyncChip(){
   var el=document.getElementById('rb-sync-chip');
   if(el||!document.body)return el;
@@ -2794,6 +2794,7 @@ function fbFetch(url,opts,timeout){
 }
 var _fbReadsInFlight=Object.create(null);
 window.fbGet=function fbGet(path,cb){
+  if(path==='/orders'&&window.rbOrdersLive&&window.rbOrdersLive.read(cb))return;
   // Share only concurrent reads; completed responses are never cached so saves
   // and explicit refreshes still fetch the latest server state.
   var pending=_fbReadsInFlight[path];
@@ -2857,7 +2858,7 @@ function fbApplyRemoteOrders(data){
   }
   var before=lpORD(),remote=fbMergeRemoteSnapshot(data);
   if(before.length)fbRememberOrders(before);
-  if(window.rbStorageResilience)window.rbStorageResilience.storeOrders(remote,LS_ORD);else try{localStorage.setItem(LS_ORD,JSON.stringify(remote));}catch(error){}
+  if(window.rbStorageResilience){var kept=window.rbStorageResilience.storeOrders(remote,LS_ORD);if(window.rbOrdersLive)window.rbOrdersLive.cached(kept.ok);}else try{localStorage.setItem(LS_ORD,JSON.stringify(remote));}catch(error){}
   refreshOrderViews();
 }
 var _fbRecentOrderWrites={};
@@ -2928,7 +2929,7 @@ function fbFlushOrderQueue(force){
      PATCH/PUT writes and operation tokens keep this retry idempotent. */
   if(!fbIsLeader()&&!force){fbSetSyncState('online','พร้อมใช้งาน','ซิงก์ผ่านแท็บหลัก');return;}
   if(_fbOrderFlushActive)return;
-  var q=fbOrderQueueLoad();if(!q.length){fbSetSyncState(_fbSse&&_fbSse.readyState===1?'online':'saved',_fbSse&&_fbSse.readyState===1?'ออนไลน์':'บันทึกแล้ว');return;}
+  var q=fbOrderQueueLoad();if(!q.length){var live=window.rbOrdersLive&&window.rbOrdersLive.live();fbSetSyncState(live?'online':'saved',live?'ออนไลน์':'บันทึกแล้ว');return;}
   if(typeof navigator!=='undefined'&&navigator.onLine===false){fbSetSyncState('waiting','รออินเทอร์เน็ต','มี '+q.length+' รายการรอซิงค์');return;}
   if(q.every(function(item){return item.conflict;})){fbSetSyncState('error','มีรายการข้อมูลขัดกัน '+q.length+' งาน','เก็บข้อมูลในเครื่องไว้แล้ว กรุณาตรวจรายการก่อนส่งใหม่');return;}
   var now=Date.now(),op=null;
@@ -2940,27 +2941,20 @@ function fbFlushOrderQueue(force){
   _fbOrderFlushActive=true;fbSetSyncState('saving','กำลังบันทึก...','เหลือ '+q.length+' รายการ');
   fbFetch(FB_DB+op.path+'.json',opts,FB_REQ_TIMEOUT).then(function(response){var committedAt=response.headers&&response.headers.get('X-RB-Updated-At'),next=fbOrderQueueLoad().filter(function(x){return x.token!==op.token;});next.forEach(function(x){if(x.path===op.path&&x.baseUpdatedAt===op.baseUpdatedAt){x.baseUpdatedAt=committedAt!==null&&committedAt!==undefined?Number(committedAt):Number(op.data&&op.data.updatedAt||0);if(window.rbOnlineConsistency)window.rbOnlineConsistency.rebaseAcknowledged(x,op);}});fbOrderQueueSave(next);_fbOrderFlushActive=false;refreshOrderViews();clearTimeout(_fbOrderRetryTimer);fbSetSyncState(next.length?'saving':'saved',next.length?'กำลังบันทึก...':'บันทึกแล้ว');fbFlushOrderQueue(true);}).catch(function(e){var current=fbOrderQueueLoad(),failed=null;current.forEach(function(item){if(item&&item.token===op.token){if(e&&e.code==='RB_ORDER_CONFLICT'){item.conflict=true;item.conflictMessage=e.message;delete _fbRecentOrderWrites[op.path.split('/').pop()];}item.attempts=Number(item.attempts||0)+1;item.nextAttemptAt=Date.now()+Math.min(30000,3000*Math.pow(2,Math.min(3,item.attempts-1)));failed=item;}});if(failed)fbOrderQueueSave(current);_fbOrderFlushActive=false;fbSetSyncState(navigator.onLine===false?'waiting':'error',navigator.onLine===false?'รออินเทอร์เน็ต':'รอซิงค์ใหม่',(e&&e.message)||'ซิงค์ไม่สำเร็จ');clearTimeout(_fbOrderRetryTimer);_fbOrderRetryTimer=setTimeout(function(){fbFlushOrderQueue(true);},failed?Math.max(250,Number(failed.nextAttemptAt||0)-Date.now()):3000);});
 }
-function fbScheduleStreamRefresh(){
-  clearTimeout(_fbStreamRefreshTimer);
-  _fbStreamRefreshTimer=setTimeout(function(){fbRefreshOrders();},120);
-}
-function fbHandleStreamEvent(e){
-  try{
-    var ev=JSON.parse(e.data||'{}');
-    // Firebase sends named `put`/`patch` events. A root put contains the
-    // complete order list; nested puts and patches are refreshed once from
-    // the server so every tab sees the same result.
-    if(e.type==='put'&&ev&&ev.path==='/'&&('data' in ev))fbApplyRemoteOrders(ev.data);
-    else fbScheduleStreamRefresh();
-  }catch(ex){fbScheduleStreamRefresh();}
+// Apply streamed changes to the local copy; never download the list again for one edit.
+function fbScheduleStreamRefresh(){clearTimeout(_fbStreamRefreshTimer);_fbStreamRefreshTimer=null;fbApplyRemoteOrders(window.rbOrdersLive.data());}
+function fbLiveChanged(first){
+  if(!first){clearTimeout(_fbStreamRefreshTimer);_fbStreamRefreshTimer=setTimeout(fbScheduleStreamRefresh,120);return;}
+  fbScheduleStreamRefresh();try{localStorage.setItem('rb_orders_synced_v1','1');}catch(e){}fbStopFallback();fbRefreshDone(null);
 }
 function fbStartFallback(){
   if(document.hidden||!fbIsLeader())return;
+  var stream=typeof EventSource!=='undefined',seen=window.rbOnlineConsistency?window.rbOnlineConsistency.lastRead():0;
+  if(_fbRefreshCallbacks.length||!stream||Date.now()-seen>60000)fbRefreshOrders(null,true);
   if(_fbFallbackTimer)return;
   fbSetSyncState(typeof navigator!=='undefined'&&navigator.onLine===false?'waiting':'connecting',typeof navigator!=='undefined'&&navigator.onLine===false?'รออินเทอร์เน็ต':'กำลังเชื่อมต่อ...');
-  fbRefreshOrders();
   fbFlushOrderQueue();
-  _fbFallbackTimer=setInterval(function(){if(!document.hidden){fbRefreshOrders();fbFlushOrderQueue();}},30000);
+  _fbFallbackTimer=setInterval(function(){if(!document.hidden){fbRefreshOrders(null,true);fbFlushOrderQueue();}},stream?60000:30000);
 }
 function fbStopFallback(){
   if(_fbFallbackTimer){clearInterval(_fbFallbackTimer);_fbFallbackTimer=null;}
@@ -2971,22 +2965,14 @@ function fbMigrateLocalOrders(rows){
 }
 function fbSyncStart(){
   // Firebase Realtime Database uses named SSE events: put and patch.
+  if(document.hidden&&fbIsLeader()&&window.rbOrdersLive.gate(true))return;
   if(document.hidden||!fbIsLeader()){fbStopNetwork();fbSetSyncState('online','พร้อมใช้งาน','ซิงก์ผ่านแท็บหลัก');return;}
   if(typeof EventSource==='undefined'){fbStartFallback();return;}
-  if(_fbSse&&_fbSse.readyState!==2)return;
-  if(_fbSse)_fbSse.close();
-  fbSetSyncState('connecting','กำลังเชื่อมต่อ...');
-  if(window.rbFirebaseAuth&&window.rbFirebaseAuth.urlWithAuth){window.rbFirebaseAuth.urlWithAuth(FB_DB+'/orders.json?accept=text%2Fevent-stream').then(function(url){if(!document.hidden&&fbIsLeader()){_fbSse=new EventSource(url);_fbSse.addEventListener('put',fbHandleStreamEvent);_fbSse.addEventListener('patch',fbHandleStreamEvent);_fbSse.onmessage=fbHandleStreamEvent;_fbSse.onopen=fbStopFallback;_fbSse.onerror=fbStartFallback;}}).catch(fbStartFallback);return;}
-  _fbSse=new EventSource(FB_DB+'/orders.json?accept=text%2Fevent-stream');
-  _fbSse.addEventListener('put',fbHandleStreamEvent);
-  _fbSse.addEventListener('patch',fbHandleStreamEvent);
-  // Keep message support for compatible proxies without relying on it.
-  _fbSse.onmessage=fbHandleStreamEvent;
-  _fbSse.onopen=fbStopFallback;
-  // EventSource reconnects automatically. Poll only while it is reconnecting.
-  _fbSse.onerror=fbStartFallback;
+  if(!window.rbOrdersLive.live())fbSetSyncState('connecting','กำลังเชื่อมต่อ...');
+  window.rbOrdersLive.start({auth:function(){return fbWaitForAuth(60000);},allowed:function(){return !document.hidden&&fbIsLeader();},changed:fbLiveChanged,fallback:fbStartFallback});
 }
 function fbLoadOrders(cb){
+  if(window.rbOrdersLive&&window.rbOrdersLive.gate(fbIsLeader())){fbRefreshOrders(cb);return;}
   (window.rbPersistence&&window.rbPersistence.readOnline||fbGet)('/orders',function(err,data){
     if(!err&&data){fbApplyRemoteOrders(data);try{localStorage.setItem('rb_orders_synced_v1','1');}catch(e){}fbSetSyncState('online','ออนไลน์','ได้รับข้อมูลงานจากเซิร์ฟเวอร์แล้ว');}
     else fbSetSyncState('waiting',err?'ยังอ่านข้อมูลออนไลน์ไม่ได้':'ยังไม่มีข้อมูลออนไลน์',err?String(err.message||err):'เก็บข้อมูลในเครื่องไว้ โดยไม่นำรายการเก่าขึ้นทับเซิร์ฟเวอร์');
@@ -2998,6 +2984,12 @@ function fbRefreshOrders(cb){
   var isLeader=fbIsLeader();
   if(!isLeader)fbSetSyncState('connecting','กำลังอัปเดต...','กำลังดึงงานล่าสุดสำหรับแท็บนี้');
   if(cb)_fbRefreshCallbacks.push(cb);
+  if(window.rbOrdersLive&&arguments[1]!==true){
+    if(isLeader&&!document.hidden&&typeof EventSource!=='undefined'&&!window.rbOrdersLive.gate(true)&&navigator.onLine!==false)fbSyncStart();
+    var gate=window.rbOrdersLive.gate(isLeader);
+    if(gate==='wait'){if(!isLeader)setTimeout(fbRefreshOrders,3100);return;}
+    if(gate){if(_fbStreamRefreshTimer)fbScheduleStreamRefresh();fbSetSyncState('online',isLeader?'ออนไลน์':'พร้อมใช้งาน','ข้อมูลเป็นปัจจุบันแล้ว');setTimeout(function(){fbRefreshDone(null);},0);return;}
+  }
   if(_fbRefreshActive){_fbRefreshAgain=true;return;}
   _fbRefreshActive=true;
   (window.rbPersistence&&window.rbPersistence.readOnline||fbGet)('/orders',function(err,data){
@@ -3013,16 +3005,17 @@ function fbRefreshOrders(cb){
     }
     if(err)fbSetSyncState('waiting','ยังอ่านข้อมูลออนไลน์ไม่ได้',String(err.message||err));
     _fbRefreshActive=false;
-    var callbacks=_fbRefreshCallbacks.splice(0);callbacks.forEach(function(fn){try{fn(err||null);}catch(e){}});
+    fbRefreshDone(err||null);
     if(_fbRefreshAgain){_fbRefreshAgain=false;setTimeout(function(){fbRefreshOrders();},80);}
   });
 }
+function fbRefreshDone(err){_fbRefreshCallbacks.splice(0).forEach(function(fn){try{fn(err);}catch(e){}});}
 window.addEventListener('online',function(){if(!fbIsLeader()){fbFlushOrderQueue(true);fbRefreshOrders();return;}fbSetSyncState('connecting','กำลังเชื่อมต่อ...');fbFlushOrderQueue(true);fbRefreshOrders();fbSyncStart();});
 window.addEventListener('offline',function(){fbSetSyncState('waiting','รออินเทอร์เน็ต','การแก้ไขจะเก็บไว้และซิงค์เมื่อออนไลน์');});
 window.addEventListener('storage',function(e){if(e.key===LS_ORD){if(window.rbStorageResilience)window.rbStorageResilience.clearOrderMemory();refreshOrderViews();}if(e.key===FB_ORDER_QUEUE&&fbIsLeader())fbFlushOrderQueue();});
 window.addEventListener('rb:leader-change',function(e){var lead=!!(e.detail&&e.detail.leader);if(!lead){fbStopNetwork();fbSetSyncState('online','พร้อมใช้งาน','ซิงก์ผ่านแท็บหลัก');refreshOrderViews();return;}if(!document.hidden&&navigator.onLine!==false){fbSetSyncState('connecting','กำลังเชื่อมต่อ...');fbRefreshOrders();fbFlushOrderQueue();fbSyncStart();}});
 document.addEventListener('visibilitychange',function(){
-  if(document.hidden){fbStopNetwork();return;}
+  if(document.hidden){if(!window.rbOrdersLive.gate(true))fbStopNetwork();return;}
   if(window.rbMultiTab)window.rbMultiTab.claim();
   if(!fbIsLeader()){fbRefreshOrders();return;}
   if(typeof navigator==='undefined'||navigator.onLine!==false){fbSetSyncState('connecting','กำลังเชื่อมต่อ...');fbRefreshOrders();fbFlushOrderQueue();fbSyncStart();}
@@ -3758,14 +3751,14 @@ fbRestoreDurableOrderQueue();
 })();
 </script><script src="snippets/order-viewer-filter-state-v1.js?v=fix382"></script><script src="snippets/persistence-reliability-v3.js?v=fix442"></script>
 <link rel="stylesheet" href="snippets/order-planner-v1.css?v=fix395">
-<link rel="stylesheet" href="snippets/planner-calendar-v1.css?v=fix432"><script src="snippets/planner-calendar-v1.js?v=fix432"></script><script src="snippets/order-planner-v1.js?v=fix528"></script>
+<link rel="stylesheet" href="snippets/planner-calendar-v1.css?v=fix432"><script src="snippets/planner-calendar-v1.js?v=fix432"></script><script src="snippets/order-planner-v1.js?v=fix555"></script>
 <link rel="stylesheet" href="snippets/commission-center-v1.css?v=fix363">
 <link rel="stylesheet" href="snippets/audit-deduction-center-v1.css?v=fix474">
 <script src="snippets/commission-center-v1.js?v=fix396"></script>
 <link rel="stylesheet" href="snippets/audit-rules-guide-v1.css?v=fix515">
 <script src="snippets/audit-rule-switches-v1.js?v=fix515"></script><script src="snippets/audit-rules-guide-v1.js?v=fix525"></script>
-<link rel="stylesheet" href="snippets/audit-adjustments-v1.css?v=fix464"><script src="snippets/audit-adjustments-v1.js?v=fix464"></script>
-<script src="snippets/deduction-reset-policy-v1.js?v=fix432"></script><script src="snippets/audit-sheet-evidence-v1.js?v=fix471"></script><script src="snippets/audit-deduction-center-v1.js?v=fix525"></script><script>
+<link rel="stylesheet" href="snippets/audit-adjustments-v1.css?v=fix464"><script src="snippets/audit-adjustments-v1.js?v=fix554"></script>
+<script src="snippets/deduction-reset-policy-v1.js?v=fix432"></script><script src="snippets/audit-sheet-evidence-v1.js?v=fix471"></script><script src="snippets/audit-deduction-center-v1.js?v=fix554"></script><script>
 /* ── Section detector ── */
 window.gAS=function(){
   var p=document.querySelector('.tab-panel.active');if(!p)return null;
@@ -6058,12 +6051,12 @@ var q=false,pending=[];function schedule(ms){if(ms)ms.forEach(function(m){[].for
 <script src="snippets/facebook-pages-inline-editor-v2.js?v=fix506"></script>
 <script src="snippets/collection-write-guard-v1.js?v=fix316"></script>
 <script src="snippets/facebook-pages-create-v1.js?v=fix438"></script>
-<script src="snippets/shared-business-sync-v1.js?v=fix432"></script>
+<script src="snippets/shared-business-sync-v1.js?v=fix555"></script>
 <link rel="stylesheet" href="snippets/system-health-v1.css?v=fix341">
 <script src="snippets/system-health-v1.js?v=fix463"></script>
 <script src="snippets/app-shell-v1.js?v=fix341"></script>
 <link rel="stylesheet" href="snippets/firebase-secure-auth-v1.css?v=secure20">
-<script src="snippets/safe-order-write-v1.js?v=fix458"></script><script src="snippets/online-consistency-v1.js?v=fix458"></script><script src="snippets/sync-watchdog-v1.js?v=fix459"></script><script src="snippets/order-conflict-recovery-v1.js?v=fix458"></script><script src="snippets/release-update-v1.js?v=fix475"></script><script src="snippets/order-conflict-review-v1.js?v=fix455"></script>
+<script src="snippets/safe-order-write-v1.js?v=fix555"></script><script src="snippets/online-consistency-v1.js?v=fix555"></script><script src="snippets/sync-watchdog-v1.js?v=fix459"></script><script src="snippets/order-conflict-recovery-v1.js?v=fix458"></script><script src="snippets/release-update-v1.js?v=fix475"></script><script src="snippets/order-conflict-review-v1.js?v=fix455"></script>
 <script type="module" src="snippets/firebase-secure-auth-v1.js?v=fix494"></script>
 <link rel="stylesheet" href="snippets/content-submissions-v1.css?v=fix461">
 <script src="snippets/content-permissions-v1.js?v=fix460"></script>

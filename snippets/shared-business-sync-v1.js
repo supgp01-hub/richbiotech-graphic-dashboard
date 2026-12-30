@@ -3,7 +3,7 @@
 if(root._rbSharedBusinessSyncLoaded)return;
 root._rbSharedBusinessSyncLoaded=true;
 
-var VERSION='1.2.0',PULL_MS=60000,FOCUS_THROTTLE_MS=15000,MIGRATION_PREFIX='rb_shared_online_migrated_v1:',muted=false,pullTimer=null,lastPullAt=0,pullQueued=false;
+var VERSION='1.2.0',PULL_MS=300000,FOCUS_THROTTLE_MS=60000,MIGRATION_PREFIX='rb_shared_online_migrated_v1:',muted=false,pullTimer=null,lastPullAt=0,pullQueued=false;
 var nativeSet=Storage.prototype.setItem,nativeRemove=Storage.prototype.removeItem;
 var descriptors={
   rb_brand_pages_v1:{path:'/brand_pages_v1',kind:'grouped'},
@@ -53,7 +53,7 @@ function mergeMap(local,remote){var out=clone(remote||{});Object.keys(local&&typ
 
 function timelineMap(value){var out={};(Array.isArray(value)?value:[]).forEach(function(row,index){if(row)out[String(row._syncId||row.ts||('legacy_'+index))]=row;});return out;}
 function normalizeTimeline(value){return(Array.isArray(value)?value:[]).map(function(source,index){var row=clone(source||{});row._syncId=String(row._syncId||row.ts||('legacy_'+hash(JSON.stringify(row)+'|'+index)));return row;});}
-function syncTimeline(desc,before,after){var oldMap=timelineMap(before),newMap=timelineMap(after),writes=[];Object.keys(newMap).forEach(function(id){if(!oldMap[id]||!same(oldMap[id],newMap[id]))writes.push(cloud(desc.path+'/'+safe(id),newMap[id]));});Object.keys(oldMap).forEach(function(id){if(!newMap[id])writes.push(cloud(desc.path+'/'+safe(id),null));});return writes;}
+function syncTimeline(desc,before,after){/* Older local copies lack ids; adding one is not a change to upload. */var oldMap=timelineMap(normalizeTimeline(before)),newMap=timelineMap(after),writes=[];Object.keys(newMap).forEach(function(id){if(!oldMap[id]||!same(oldMap[id],newMap[id]))writes.push(cloud(desc.path+'/'+safe(id),newMap[id]));});/* Freeing browser storage shortens this device's copy only. */if(!root._rbTrimmingStorage)Object.keys(oldMap).forEach(function(id){if(!newMap[id])writes.push(cloud(desc.path+'/'+safe(id),null));});return writes;}
 function timelineFromCloud(value){var rows=[];if(Array.isArray(value))rows=value.filter(Boolean);else Object.keys(value&&typeof value==='object'?value:{}).forEach(function(id){if(value[id])rows.push(value[id]);});return normalizeTimeline(rows).sort(function(a,b){return Number(b.ts||0)-Number(a.ts||0);}).slice(0,300);}
 function mergeTimeline(local,remote){var out=timelineMap(remote);Object.keys(timelineMap(local)).forEach(function(id){if(!out[id])out[id]=timelineMap(local)[id];});return Object.keys(out).map(function(id){return out[id];}).sort(function(a,b){return Number(b.ts||0)-Number(a.ts||0);}).slice(0,300);}
 

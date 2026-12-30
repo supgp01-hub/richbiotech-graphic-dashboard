@@ -36,7 +36,9 @@ async function write(url,options,request){
     if(options.rbBaseUpdatedAt!=null&&Number(options.rbBaseUpdatedAt)!==Number(remote.updatedAt||0))throw conflict('ข้อมูลออนไลน์เปลี่ยนแล้ว เก็บรายการนี้ไว้รอตรวจ ไม่เขียนทับข้อมูลใหม่');
     if(Number(next&&next.updatedAt||0)<=Number(remote.updatedAt||0)&&!same(next,remote))throw conflict('ข้อมูลในเครื่องเก่ากว่าออนไลน์ เก็บรายการไว้และหยุดการเขียนทับ');
   }
-  if(next){next._syncRevision=Number(remote&&remote._syncRevision||0)+1;if(options.rbWriteToken)next._lastWriteToken=options.rbWriteToken;}
+  if(next){next._syncRevision=Number(remote&&remote._syncRevision||0)+1;if(options.rbWriteToken)next._lastWriteToken=options.rbWriteToken;
+    // Other devices ask for changes by date: a save delayed offline must carry the time it arrived.
+    if(Date.now()-Number(next.updatedAt||0)>60000)next.updatedAt=Date.now();}
   var committed=await request(url,{method:'PUT',headers:{'Content-Type':'application/json','if-match':etag},body:JSON.stringify(next),signal:options.signal});
   if(committed.ok)return new Response('{}',{status:200,headers:{'X-RB-Updated-At':String(next.updatedAt||0)}});
   return committed;

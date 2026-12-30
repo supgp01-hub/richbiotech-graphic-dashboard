@@ -14,7 +14,7 @@ assert.ok(health.includes('รายละเอียดรายการท�
 assert.ok(health.includes('Promise.allSettled'),'one failed retry must not block the other queues');
 assert.ok(shared.includes("VERSION='1.2.0'"),'shared sync must use the optimized version');
 assert.ok(shared.includes('root.rbMultiTab.isLeader()'),'only the active sync leader should pull shared datasets');
-assert.ok(shared.includes('FOCUS_THROTTLE_MS=15000'),'focus events must not create a request storm');
+assert.ok(Number((shared.match(/FOCUS_THROTTLE_MS=(\d+)/)||[])[1])>=15000,'focus events must not create a request storm');
 assert.ok(worker.includes("url.origin!==self.location.origin"),'service worker must never cache Firebase or third-party data');
 assert.ok(worker.includes("request.mode==='navigate'"),'navigation must have an offline shell fallback');
 console.log('system-health-v1: reliability and performance contracts passed');
