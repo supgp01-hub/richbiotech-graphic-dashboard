@@ -9,7 +9,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="rb-build" content="fix555">
+<meta name="rb-build" content="fix557">
 <title>RICHBIOTECH — Graphic & Ads Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2795,8 +2795,7 @@ function fbFetch(url,opts,timeout){
 var _fbReadsInFlight=Object.create(null);
 window.fbGet=function fbGet(path,cb){
   if(path==='/orders'&&window.rbOrdersLive&&window.rbOrdersLive.read(cb))return;
-  // Share only concurrent reads; completed responses are never cached so saves
-  // and explicit refreshes still fetch the latest server state.
+  // Share concurrent reads only; later reads always ask the server again.
   var pending=_fbReadsInFlight[path];
   if(!pending){
     pending=fbFetch(FB_DB+path+'.json',{},FB_REQ_TIMEOUT).then(function(r){return r.json();});
@@ -6017,7 +6016,7 @@ var q=false,pending=[];function schedule(ms){if(ms)ms.forEach(function(m){[].for
 <link rel="stylesheet" href="snippets/bulk-import-v2.css?v=187">
 <link rel="stylesheet" href="snippets/bulk-import-v3.css?v=203">
 <link rel="stylesheet" href="snippets/performance-v4.css?v=205">
-<script src="snippets/bulk-import-v2.js?v=fix463"></script>
+<script src="snippets/bulk-import-v2.js?v=fix557"></script>
 <script src="snippets/bulk-import-v3.js?v=fix553"></script>
 <script src="snippets/performance-v4.js?v=fix494"></script>
 <script src="snippets/runtime-stability-v2.js?v=207"></script>
@@ -6057,7 +6056,7 @@ var q=false,pending=[];function schedule(ms){if(ms)ms.forEach(function(m){[].for
 <script src="snippets/app-shell-v1.js?v=fix341"></script>
 <link rel="stylesheet" href="snippets/firebase-secure-auth-v1.css?v=secure20">
 <script src="snippets/safe-order-write-v1.js?v=fix555"></script><script src="snippets/online-consistency-v1.js?v=fix555"></script><script src="snippets/sync-watchdog-v1.js?v=fix459"></script><script src="snippets/order-conflict-recovery-v1.js?v=fix458"></script><script src="snippets/release-update-v1.js?v=fix475"></script><script src="snippets/order-conflict-review-v1.js?v=fix455"></script>
-<script type="module" src="snippets/firebase-secure-auth-v1.js?v=fix494"></script>
+<script src="snippets/conditional-read-v1.js?v=fix557"></script><script type="module" src="snippets/firebase-secure-auth-v1.js?v=fix557"></script>
 <link rel="stylesheet" href="snippets/content-submissions-v1.css?v=fix461">
 <script src="snippets/content-permissions-v1.js?v=fix460"></script>
 <script src="snippets/content-submissions-v1.js?v=fix462"></script>

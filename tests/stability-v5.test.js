@@ -30,7 +30,8 @@ assert.ok(bulk.includes("hydrateCloud().then(function(){if(cloudAllowed())cloudI
 assert.ok(bulk.includes('window._ctCloudRows=items'), 'a large authenticated snapshot must remain renderable when localStorage is full');
 assert.ok(source.includes('if(Array.isArray(window._ctCloudRows))return window._ctCloudRows'), 'the tracker must prefer its verified in-memory Firebase snapshot over a stale browser cache');
 assert.ok(bulk.includes("typeof window.fbGet==='function'"), 'Content Tracker reads must use the authenticated Firebase transport');
-assert.ok(bulk.includes('auth.urlWithAuth(cloudUrl())'), 'Content Tracker realtime updates must carry Firebase authentication');
+assert.ok(bulk.includes('window.rbFirebaseAuth.fetch(cloudUrl(),opts)')&&bulk.includes('readCloud(true)'), 'Content Tracker update checks must carry Firebase authentication');
+assert.equal(bulk.includes('new EventSource'), false, 'the tracker must not resend its whole list on every connection');
 assert.ok(bulk.includes("if(!items.length&&local.length)"), 'an empty cloud snapshot must not erase populated local tracker data');
 assert.ok(source.includes("window.fbGet('/content_tracker_v2'"), 'order forms must load Content Tracker through authenticated Firebase reads');
 assert.ok(source.includes("rb_ct_backup_v1"), 'tracker data must be backed up before a cloud refresh replaces local rows');

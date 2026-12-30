@@ -207,15 +207,18 @@ async function secureFetch(url,options={}){
       if(!window.rbSafeOrderWrite)throw new Error('กรุณารีเฟรชเว็บเพื่อโหลดระบบบันทึกที่ปลอดภัย');
       return window.rbSafeOrderWrite.write(parsed.toString(),options,async(target,opts)=>{let result=await nativeFetch(await tokenUrl(target),opts);if((result.status===401||result.status===403)&&activeFirebaseUser()){await activeFirebaseUser().getIdToken(true);result=await nativeFetch(await tokenUrl(target),opts);}return result;});
     }
-    let signed=await tokenUrl(parsed.toString());
-    let response=await nativeFetch(signed,options);
-    if((response.status===401||response.status===403)&&activeFirebaseUser()){
-      const current=activeFirebaseUser();
-      const token=await current.getIdToken(true);
-      const retryUrl=new URL(parsed.toString());retryUrl.searchParams.set('auth',token);
-      response=await nativeFetch(retryUrl.toString(),options);
-    }
-    return response;
+    const send=async options=>{
+      let response=await nativeFetch(await tokenUrl(parsed.toString()),options);
+      if((response.status===401||response.status===403)&&activeFirebaseUser()){
+        const current=activeFirebaseUser();
+        const token=await current.getIdToken(true);
+        const retryUrl=new URL(parsed.toString());retryUrl.searchParams.set('auth',token);
+        response=await nativeFetch(retryUrl.toString(),options);
+      }
+      return response;
+    };
+    /* Unchanged lists are confirmed by the server without downloading them again. */
+    return window.rbConditionalRead?window.rbConditionalRead.read(parsed,options,activeFirebaseUser()?.uid,send):send(options);
   }
   return nativeFetch(url,options);
 }
