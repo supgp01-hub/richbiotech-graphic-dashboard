@@ -114,3 +114,7 @@ global._lfbFilter.idVerification='UNSPECIFIED';assert.equal(api.filteredRows(ver
 global._lfbFilter={followView:'all',idVerification:'unverified',fE:'TER'};assert.equal(api.filteredRows(verificationRows).length,0,'employee and verification filters combine');
 
 assert.ok(!source.includes('<option value="NOT_VERIFIED">'),'removed combined option must not be displayed');
+
+const categoryRows=['บัญชีใหม่','ยังไม่ยืนยัน','ยืนยันแล้ว'].map((emp,i)=>({_key:'category-'+i,emp,name:'Category fixture',st:'ว่าง',idVerification:''}));
+for(const category of ['บัญชีใหม่','ยังไม่ยืนยัน','ยืนยันแล้ว']){assert.ok(api.accountDropdownValues('emp','',[]).includes(category));global._lfbFilter={q:'',followView:'all',fE:category,idVerification:'ALL',fStatus:'ALL'};assert.deepEqual(api.filteredRows(categoryRows).map(r=>r.emp),[category]);}
+assert.equal(categoryRows[1].idVerification,'','category does not claim identity verification');

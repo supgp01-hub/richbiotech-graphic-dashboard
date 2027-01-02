@@ -21,6 +21,7 @@ assert.ok(values('lfbe-prod').includes('SYNBIOME'),'products not yet used on acc
 assert.ok(values('lfbe-prod').includes('Blink Blink'));
 assert.equal(values('lfbe-prod').filter(v=>v.toUpperCase()==='JUDO').length,1);
 assert.equal(values('lfbe-emp').filter(v=>v.toUpperCase()==='TER').length,1);
+for(const category of ['บัญชีใหม่','ยังไม่ยืนยัน','ยืนยันแล้ว'])assert.ok(values('lfbe-emp').includes(category),'category offered on create');
 w._lfbOpenEditor('legacy');
 assert.equal(el('lfbe-emp').value,'Legacy Owner');
 assert.equal(el('lfbe-prod').value,'Old Product');
